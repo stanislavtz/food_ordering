@@ -3,7 +3,7 @@ from .models import FoodItem
 
 
 class FoodItemAdmin(admin.ModelAdmin):
-    list_display = ('id', 'category', 'meal', 'price', 'created_at', 'updated_at')
+    list_display = ('id', 'category', 'meal', 'price', 'status', 'created_at', 'updated_at')
     list_filter = ('category', 'meal', 'price')
     search_fields = ('category', 'meal', 'price')
     list_per_page = 10
