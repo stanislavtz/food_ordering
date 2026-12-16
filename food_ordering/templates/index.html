@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Home Page{% endblock %}
+
+{% block content %}
+    <h1 class="mb-5">Food Menu</h1>
+
+    {% for category in categories %}
+        <div class="ps-5">
+            <h3>{{category|title}}</h3>
+            <ul class="list-group mb-5">
+                {% for item in menu %}
+                    {% if item.category == category %}
+                        <a href="{% url 'details' item.pk %}" class="list-group-item list-group-item-action w-50">
+                            <li class="d-flex justify-content-between align-items-center">
+                                <div class="ms-2 me-auto">
+                                  <div class="fw-bold">{{item.meal}}</div>
+                                    {{item.ingredients}}
+                                </div>
+                                <span class="badge theme-primary">{{item.price}}</span>
+                            </li>
+                        </a>
+                    {% endif %}
+                {% endfor %}
+            </ul>
+        </div>
+    {% endfor %}
+{% endblock %}
