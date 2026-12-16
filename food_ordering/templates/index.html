@@ -6,10 +6,10 @@
 
     {% for category in categories %}
         <div class="ps-5">
-            <h3>{{category|title}}</h3>
+            <h3>{{category.1}}</h3>
             <ul class="list-group mb-5">
-                {% for item in menu %}
-                    {% if item.category == category %}
+                {% for item in fooditem_list %}
+                    {% if item.category == category.0 %}
                         <a href="{% url 'details' item.pk %}" class="list-group-item list-group-item-action w-50">
                             <li class="d-flex justify-content-between align-items-center">
                                 <div class="ms-2 me-auto">

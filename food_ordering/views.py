@@ -7,11 +7,8 @@ class MenuList(ListView):
     template_name = 'index.html'
 
     def get_context_data(self, **kwargs):
-        context = {
-            'menu': self.queryset,
-            'categories': (meal[0] for meal in MEAL_CATEGORIES),
-        }
-
+        context = super().get_context_data(**kwargs)
+        context['categories'] = MEAL_CATEGORIES
         return context
 
 
