@@ -1,4 +1,4 @@
-from django.views.generic import ListView, DetailView
+from django.views.generic import ListView, DetailView, TemplateView
 from .models import FoodItem, MEAL_CATEGORIES
 
 
@@ -16,3 +16,7 @@ class ItemDetails(DetailView):
     model = FoodItem
     template_name = 'menu_item_details.html'
     context_object_name = 'item'
+
+
+class AboutView(TemplateView):
+    template_name = 'about.html'
